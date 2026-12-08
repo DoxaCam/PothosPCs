@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}All PCs - PothosPCs{% endblock %}
+
+{% block content %}
+
+<div class="account-layout">
+
+    {% set active = 'admin_pcs' %}
+    {% include 'account_sidebar.html' %}
+
+    <main class="account-content">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="mb-0">All PCs</h2>
+            <a href="{{ url_for('admin.add_pc') }}" class="btn btn-dark btn-sm">
+                + Add PC
+            </a>
+        </div>
+
+        <!-- STATUS FILTER -->
+        <ul class="nav nav-pills mb-3">
+            {% for value, label in [('all', 'All'), ('available', 'Available'), ('sold', 'Sold')] %}
+            <li class="nav-item">
+                <a class="nav-link {% if status == value %}active bg-dark{% else %}text-dark{% endif %}"
+                   href="{{ url_for('admin.pcs', status=value) }}">
+                    {{ label }}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th></th>
+                        <th>Model</th>
+                        <th>Type</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Featured</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for pc in pcs %}
+                    <tr>
+                        <td>{{ pc.pc_ID }}</td>
+                        <td>
+                            <div class="admin-pc-thumb">
+                                {% include 'pc_image.html' %}
+                            </div>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('products.pc_details', pc_id=pc.pc_ID) }}"
+                               class="text-reset">
+                                {{ pc.model_name }}
+                            </a>
+                        </td>
+                        <td>{{ pc.type }}</td>
+                        <td>${{ "%.2f"|format(pc.price) }}</td>
+                        <td>
+                            {% if pc.order_ID %}
+                                <span class="badge bg-secondary">Sold</span>
+                                <div class="small text-muted">
+                                    Order #{{ pc.order_ID }}
+                                    {% if pc.order_date %}&middot; {{ pc.order_date.strftime('%b %d, %Y') }}{% endif %}
+                                    {% if pc.first_Name %}<br>{{ pc.first_Name }} {{ pc.last_Name }}{% endif %}
+                                </div>
+                            {% else %}
+                                <span class="badge bg-success">Available</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if pc.is_featured %}
+                                <span class="badge bg-dark">Featured</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            <a href="{{ url_for('admin.edit_pc', pc_id=pc.pc_ID) }}"
+                               class="btn btn-sm btn-outline-dark">
+                                Edit
+                            </a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="text-center text-muted">No PCs found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

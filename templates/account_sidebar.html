@@ -21,6 +21,11 @@
             Dashboard
         </a>
 
+        <a class="nav-link {% if active == 'admin_pcs' %}active{% endif %}"
+           href="{{ url_for('admin.pcs') }}">
+            All PCs
+        </a>
+
         <a class="nav-link {% if active == 'admin_add_pc' %}active{% endif %}"
            href="{{ url_for('admin.add_pc') }}">
             Add PC

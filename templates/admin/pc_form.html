@@ -1,17 +1,33 @@
 {% extends "base.html" %}
 
-{% block title %}Add PC - PothosPCs{% endblock %}
+{# Used by both Add PC (pc is None) and Edit PC (pc is the PC being edited) #}
+
+{% block title %}{{ 'Edit PC' if pc else 'Add PC' }} - PothosPCs{% endblock %}
 
 {% block content %}
 
 <div class="account-layout">
 
-    {% set active = 'admin_add_pc' %}
+    {% set active = 'admin_pcs' if pc else 'admin_add_pc' %}
     {% include 'account_sidebar.html' %}
 
     <main class="account-content">
 
-        <h2>Add PC</h2>
+        {% if pc %}
+            <a href="{{ url_for('admin.pcs') }}" class="small text-muted text-decoration-none">
+                &larr; All PCs
+            </a>
+            <h2 class="mt-2">Edit PC #{{ pc.pc_ID }}</h2>
+
+            {% if pc.order_ID %}
+                <div class="alert alert-warning" style="max-width: 650px;">
+                    This PC was sold in order #{{ pc.order_ID }}. Changes will
+                    also show in the customer's order history.
+                </div>
+            {% endif %}
+        {% else %}
+            <h2>Add PC</h2>
+        {% endif %}
 
         {% if error %}
             <div class="alert alert-danger" style="max-width: 650px;">
@@ -63,9 +79,19 @@
 
             <div class="mb-3">
                 <label class="form-label">Image</label>
+
+                {% if pc and pc.image %}
+                    <div class="admin-pc-thumb mb-2">
+                        {% include 'pc_image.html' %}
+                    </div>
+                {% endif %}
+
                 <input type="file" name="image" class="form-control"
                        accept=".png,.jpg,.jpeg,.webp">
-                <div class="form-text">PNG, JPG or WEBP, up to 5 MB.</div>
+                <div class="form-text">
+                    PNG, JPG or WEBP, up to 5 MB.
+                    {% if pc and pc.image %}Leave empty to keep the current image.{% endif %}
+                </div>
             </div>
 
             <div class="form-check mb-4">
@@ -78,7 +104,7 @@
             </div>
 
             <button type="submit" class="btn btn-dark px-4">
-                Add PC
+                {{ 'Save Changes' if pc else 'Add PC' }}
             </button>
 
         </form>
