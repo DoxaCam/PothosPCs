@@ -61,11 +61,20 @@
                        maxlength="255" value="{{ form.promo_text }}">
             </div>
 
-            <div class="mb-4">
+            <div class="mb-3">
                 <label class="form-label">Image</label>
                 <input type="file" name="image" class="form-control"
                        accept=".png,.jpg,.jpeg,.webp">
                 <div class="form-text">PNG, JPG or WEBP, up to 5 MB.</div>
+            </div>
+
+            <div class="form-check mb-4">
+                <input class="form-check-input" type="checkbox" name="is_featured"
+                       value="1" id="is_featured"
+                       {% if form.is_featured %}checked{% endif %}>
+                <label class="form-check-label" for="is_featured">
+                    Feature on the home page
+                </label>
             </div>
 
             <button type="submit" class="btn btn-dark px-4">

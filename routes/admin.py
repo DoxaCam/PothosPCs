@@ -77,6 +77,7 @@ def add_pc():
             "specs": request.form.get("specs", "").strip(),
             "description": request.form.get("description", "").strip(),
             "promo_text": request.form.get("promo_text", "").strip(),
+            "is_featured": request.form.get("is_featured") == "1",
         }
 
         image = request.files.get("image")
@@ -111,8 +112,9 @@ def add_pc():
 
                 cursor.execute("""
                     INSERT INTO PC
-                    (model_name, price, specs, type, promo_text, description, image)
-                    VALUES (%s, %s, %s, %s, %s, %s, %s)
+                    (model_name, price, specs, type, promo_text, description,
+                     image, is_featured)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
                 """, (
                     form["model_name"],
                     price,
@@ -120,7 +122,8 @@ def add_pc():
                     form["type"],
                     form["promo_text"] or None,
                     form["description"],
-                    image_filename
+                    image_filename,
+                    form["is_featured"]
                 ))
 
                 connection.commit()
