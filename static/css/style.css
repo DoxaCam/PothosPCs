@@ -323,3 +323,13 @@ body {
         width: 100%;
     }
 }
+
+.account-sidebar-heading {
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 20px 12px 8px;
+    padding-top: 15px;
+    border-top: 1px solid #8794ab;
+}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Users - PothosPCs{% endblock %}
+
+{% block content %}
+
+<div class="account-layout">
+
+    {% set active = 'admin_users' %}
+    {% include 'account_sidebar.html' %}
+
+    <main class="account-content">
+
+        <h2>Users</h2>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Role</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for customer in customers %}
+                    <tr>
+                        <td>{{ customer.customer_ID }}</td>
+                        <td>{{ customer.first_Name }} {{ customer.last_Name }}</td>
+                        <td>{{ customer.email }}</td>
+                        <td>{{ customer.phone }}</td>
+                        <td>
+                            {% if customer.is_admin %}
+                                <span class="badge bg-dark">Admin</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Customer</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            {% if customer.customer_ID == session.customer_id %}
+                                <span class="text-muted small">You</span>
+                            {% else %}
+                                <form method="POST"
+                                      action="{{ url_for('admin.set_admin', customer_id=customer.customer_ID) }}">
+                                    {% if customer.is_admin %}
+                                        <input type="hidden" name="is_admin" value="0">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            Remove admin
+                                        </button>
+                                    {% else %}
+                                        <input type="hidden" name="is_admin" value="1">
+                                        <button type="submit" class="btn btn-sm btn-outline-dark">
+                                            Make admin
+                                        </button>
+                                    {% endif %}
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

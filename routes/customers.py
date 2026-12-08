@@ -61,6 +61,7 @@ def register():
 
                     session["customer_id"] = cursor.lastrowid
                     session["customer_name"] = first_name
+                    session["is_admin"] = False
                     success = "Your account was created successfully!"
 
                 cursor.close()
@@ -95,7 +96,7 @@ def login():
             cursor = connection.cursor(dictionary=True)
 
             cursor.execute("""
-                SELECT customer_ID, first_Name, last_Name, password
+                SELECT customer_ID, first_Name, last_Name, password, is_admin
                 FROM Customer
                 WHERE email = %s
             """, (email,))
@@ -109,6 +110,7 @@ def login():
 
                 session["customer_id"] = customer["customer_ID"]
                 session["customer_name"] = customer["first_Name"]
+                session["is_admin"] = bool(customer["is_admin"])
 
                 # Send the customer back to where they were (e.g. checkout)
                 next_page = request.args.get("next", "")

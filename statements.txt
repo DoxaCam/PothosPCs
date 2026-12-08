@@ -20,7 +20,8 @@ CREATE TABLE Customer (
     password VARCHAR(255) NOT NULL,
     first_Name VARCHAR(100) NOT NULL,
     last_Name VARCHAR(100) NOT NULL,
-    phone VARCHAR(20) NOT NULL
+    phone VARCHAR(20) NOT NULL,
+    is_admin BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 CREATE TABLE Supplier (
@@ -141,3 +142,11 @@ CREATE TABLE ServicePart (
 		ON DELETE CASCADE
 		ON UPDATE CASCADE
 );
+-- =========================
+-- ADMIN SETUP
+-- =========================
+-- Databases created before the is_admin column existed need it added:
+-- ALTER TABLE Customer ADD COLUMN is_admin BOOLEAN NOT NULL DEFAULT FALSE;
+--
+-- Register an account on the site, then make it the first admin:
+-- UPDATE Customer SET is_admin = TRUE WHERE email = 'you@example.com';

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - PothosPCs{% endblock %}
+
+{% block content %}
+
+<div class="account-layout">
+
+    {% set active = 'admin_dashboard' %}
+    {% include 'account_sidebar.html' %}
+
+    <main class="account-content">
+
+        <h2>Admin Dashboard</h2>
+
+        <p class="text-muted">
+            Welcome, {{ session.customer_name }}. Store stats (orders, revenue,
+            break-fix requests) will show up here soon.
+        </p>
+
+        <div class="row g-3" style="max-width: 650px;">
+
+            <div class="col-sm-6">
+                <a class="card h-100 text-decoration-none text-reset"
+                   href="{{ url_for('admin.add_pc') }}">
+                    <div class="card-body">
+                        <h5 class="card-title">Add PC</h5>
+                        <p class="card-text text-muted mb-0">
+                            Put a new PC up for sale in the shop.
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-sm-6">
+                <a class="card h-100 text-decoration-none text-reset"
+                   href="{{ url_for('admin.users') }}">
+                    <div class="card-body">
+                        <h5 class="card-title">Users</h5>
+                        <p class="card-text text-muted mb-0">
+                            See registered users and manage admins.
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

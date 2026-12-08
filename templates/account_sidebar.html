@@ -1,0 +1,35 @@
+<!-- ACCOUNT SIDEBAR (set `active` before including) -->
+<aside class="account-sidebar">
+    <h5>Welcome {{ session.customer_name }}</h5>
+
+    <nav class="nav flex-column">
+        <a class="nav-link {% if active == 'account' %}active{% endif %}"
+           href="{{ url_for('customers.account') }}">
+            Account Information
+        </a>
+
+        <a class="nav-link {% if active == 'orders' %}active{% endif %}"
+           href="{{ url_for('customers.account_orders') }}">
+            Orders
+        </a>
+
+        {% if session.is_admin %}
+        <div class="account-sidebar-heading">Admin</div>
+
+        <a class="nav-link {% if active == 'admin_dashboard' %}active{% endif %}"
+           href="{{ url_for('admin.dashboard') }}">
+            Dashboard
+        </a>
+
+        <a class="nav-link {% if active == 'admin_add_pc' %}active{% endif %}"
+           href="{{ url_for('admin.add_pc') }}">
+            Add PC
+        </a>
+
+        <a class="nav-link {% if active == 'admin_users' %}active{% endif %}"
+           href="{{ url_for('admin.users') }}">
+            Users
+        </a>
+        {% endif %}
+    </nav>
+</aside>

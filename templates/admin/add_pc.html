@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Add PC - PothosPCs{% endblock %}
+
+{% block content %}
+
+<div class="account-layout">
+
+    {% set active = 'admin_add_pc' %}
+    {% include 'account_sidebar.html' %}
+
+    <main class="account-content">
+
+        <h2>Add PC</h2>
+
+        {% if error %}
+            <div class="alert alert-danger" style="max-width: 650px;">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data" style="max-width: 650px;">
+
+            <div class="mb-3">
+                <label class="form-label">Model Name *</label>
+                <input type="text" name="model_name" class="form-control"
+                       maxlength="150" value="{{ form.model_name }}" required>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Price ($) *</label>
+                    <input type="number" name="price" class="form-control"
+                           min="0.01" step="0.01" value="{{ form.price }}" required>
+                </div>
+
+                <div class="col-sm-6 mb-3">
+                    <label class="form-label">Type *</label>
+                    <input type="text" name="type" class="form-control"
+                           maxlength="50" placeholder="e.g. Gaming, Workstation"
+                           value="{{ form.type }}" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Specs *</label>
+                <input type="text" name="specs" class="form-control"
+                       placeholder="e.g. AMD Ryzen 7, 32GB RAM, NVIDIA RTX 4070"
+                       value="{{ form.specs }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description *</label>
+                <textarea name="description" class="form-control" rows="4"
+                          required>{{ form.description }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Promo Text</label>
+                <input type="text" name="promo_text" class="form-control"
+                       maxlength="255" value="{{ form.promo_text }}">
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Image</label>
+                <input type="file" name="image" class="form-control"
+                       accept=".png,.jpg,.jpeg,.webp">
+                <div class="form-text">PNG, JPG or WEBP, up to 5 MB.</div>
+            </div>
+
+            <button type="submit" class="btn btn-dark px-4">
+                Add PC
+            </button>
+
+        </form>
+
+    </main>
+
+</div>
+
+{% endblock %}

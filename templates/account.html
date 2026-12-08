@@ -7,22 +7,8 @@
 
 <div class="account-layout">
 
-    <!-- ACCOUNT SIDEBAR -->
-    <aside class="account-sidebar">
-        <h5>Welcome {{ customer.first_Name }}</h5>
-
-        <nav class="nav flex-column">
-            <a class="nav-link active"
-               href="{{ url_for('customers.account') }}">
-                Account Information
-            </a>
-
-            <a class="nav-link"
-               href="{{ url_for('customers.account_orders') }}">
-                Orders
-            </a>
-        </nav>
-    </aside>
+    {% set active = 'account' %}
+    {% include 'account_sidebar.html' %}
 
     <!-- ACCOUNT INFORMATION -->
     <main class="account-content">
